@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Cloud Bus Pass</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><strong>Cloud Bus Pass 🚍 - Admin</strong></div>
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2>Application Overview</h2>
+
+    <!-- Statistics Cards -->
+    <div class="stats">
+        <div class="card card-total">
+            Total<br>{{ total }}
+        </div>
+
+        <div class="card card-approved">
+            Approved<br>{{ approved }}
+        </div>
+
+        <div class="card card-pending">
+            Pending<br>{{ pending }}
+        </div>
+
+        <div class="card card-rejected">
+            Rejected<br>{{ rejected }}
+        </div>
+    </div>
+
+    <!-- Chart Section -->
+    <h2>Analytics</h2>
+    <canvas id="statsChart"></canvas>
+
+    <script>
+        const ctx = document.getElementById('statsChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Total', 'Approved', 'Pending', 'Rejected'],
+                datasets: [{
+                    label: 'Applications',
+                    data: [{{ total }}, {{ approved }}, {{ pending }}, {{ rejected }}],
+                    backgroundColor: [
+                        '#34495e',
+                        '#27ae60',
+                        '#f39c12',
+                        '#c0392b'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+
+    <h2>All Applications</h2>
+
+    {% if applications %}
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Route</th>
+                <th>Duration</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for app in applications %}
+            <tr>
+                <td>{{ app[0] }}</td>
+                <td>{{ app[1] }}</td>
+                <td>{{ app[2] }}</td>
+                <td>{{ app[3] }}</td>
+
+                <td class="
+                    {% if app[4] == 'Pending' %}
+                        status-pending
+                    {% elif app[4] == 'Approved' %}
+                        status-approved
+                    {% else %}
+                        status-rejected
+                    {% endif %}
+                ">
+                    {{ app[4] }}
+                </td>
+
+                <td>
+                    <a class="action-btn btn-approve" href="/approve/{{ app[0] }}">Approve</a>
+                    <a class="action-btn btn-reject" href="/reject/{{ app[0] }}">Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No applications found.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

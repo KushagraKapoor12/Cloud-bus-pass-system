@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Welcome {{ name }}</h2>
+
+    <a href="/apply">Apply for Bus Pass</a><br><br>
+    <a href="/status?email={{ email }}">View Application Status</a><br><br>
+    <a href="/">Logout</a>
+</div>
+
+</body>
+</html>

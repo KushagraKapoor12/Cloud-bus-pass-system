@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Bus Pass</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Apply for Bus Pass</h2>
+
+    <form method="POST">
+        <input type="email" name="email" placeholder="Enter Your Email" required><br>
+
+        <select name="route">
+            <option>Route A</option>
+            <option>Route B</option>
+            <option>Route C</option>
+        </select><br>
+
+        <select name="duration">
+            <option>1 Month</option>
+            <option>3 Months</option>
+            <option>6 Months</option>
+        </select><br>
+
+        <button type="submit">Submit Application</button>
+    </form>
+
+    <br>
+    <a href="/">Back to Home</a>
+</div>
+
+</body>
+</html>

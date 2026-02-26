@@ -1,0 +1,17 @@
+{% for app in applications %}
+<tr>
+    <td>{{ app[0] }}</td>
+    <td>{{ app[1] }}</td>
+    <td class="
+        {% if app[2] == 'Pending' %}
+            status-pending
+        {% elif app[2] == 'Approved' %}
+            status-approved
+        {% else %}
+            status-rejected
+        {% endif %}
+    ">
+        {{ app[2] }}
+    </td>
+</tr>
+{% endfor %}
